@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Sleep Tracker</title>
+  <title>S L E E P</title>
   
   <!-- PWA & Mobile Meta Tags -->
   <meta name="theme-color" content="#0d1117">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Сон">
+  <meta name="apple-mobile-web-app-title" content="S L E E P">
 
   <!-- Встроенная SVG-иконка -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d1117'/%3E%3Cpath d='M35 25 A 35 35 0 0 0 75 75 A 38 38 0 1 1 35 25 Z' fill='%2322c55e'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d1117'/%3E%3Cpath d='M35 25 A 35 35 0 0 0 75 75 A 38 38 0 1 1 35 25 Z' fill='%2322c55e'/%3E%3C/svg%3E">
 
-  <!-- Встроенный Data-URI Web Manifest для PWA -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Sleep%20Tracker%22%2C%22short_name%22%3A%22%D0%A1%D0%BE%D0%BD%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d1117%22%2C%22theme_color%22%3A%22%230d1117%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%253E%253Crect%20width%3D'100'%20height%3D'100'%20rx%3D'20'%20fill%3D'%25230d1117'%2F%253E%253Cpath%20d%3D'M35%2025%20A%2035%2035%200%200%200%2075%2075%20A%2038%2038%200%201%201%2035%2025%20Z'%20fill%3D'%252322c55e'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <!-- Data-URI Web Manifest -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22S%20L%20E%20E%20P%22%2C%22short_name%22%3A%22S%20L%20E%20E%20P%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d1117%22%2C%22theme_color%22%3A%22%230d1117%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%253E%253Crect%20width%3D'100'%20height%3D'100'%20rx%3D'20'%20fill%3D'%25230d1117'%2F%253E%253Cpath%20d%3D'M35%2025%20A%2035%2035%200%200%200%2075%2075%20A%2038%2038%200%201%201%2035%2025%20Z'%20fill%3D'%252322c55e'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
 
   <style>
     :root {
@@ -26,25 +26,34 @@
       --border: #30363d;
       --text: #e6edf3;
       --text-muted: #8b949e;
-      --no-sleep: #45121e;
-      --no-sleep-border: #701c30;
+      --no-entry: #45121e;
+      --no-entry-border: #701c30;
+      --zero-sleep: #22092c;
+      --zero-sleep-border: #ff0055;
+      --zero-sleep-glow: rgba(255, 0, 85, 0.4);
       --bad: #ef4444;
       --medium: #f59e0b;
       --good: #22c55e;
       --accent: #58a6ff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
       padding: 16px;
       padding-top: env(safe-area-inset-top, 16px);
       padding-bottom: env(safe-area-inset-bottom, 28px);
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
+      overflow-x: hidden;
     }
     header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    h1 { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
     
     .card {
       background: var(--card-bg);
@@ -53,6 +62,8 @@
       padding: 16px;
       margin-bottom: 16px;
       position: relative;
+      overflow: hidden;
+      width: 100%;
     }
     .card-title { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
 
@@ -74,13 +85,14 @@
     /* Legend */
     .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; margin-bottom: 12px; }
     .legend-item { display: flex; align-items: center; gap: 5px; }
-    .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 
     /* Heatmap */
     .grid-wrapper {
       overflow-x: auto;
       padding-bottom: 6px;
       -webkit-overflow-scrolling: touch;
+      width: 100%;
     }
     .grid {
       display: grid;
@@ -88,6 +100,7 @@
       grid-auto-flow: column;
       grid-auto-columns: 14px;
       gap: 4px;
+      width: max-content;
     }
     .cell {
       width: 14px;
@@ -97,10 +110,15 @@
       transition: transform 0.1s ease;
     }
     .cell:active { transform: scale(1.2); }
-    .cell.empty { background-color: var(--no-sleep); border: 1px solid var(--no-sleep-border); }
+    .cell.empty { background-color: var(--no-entry); border: 1px solid var(--no-entry-border); }
     .cell.good { background-color: var(--good); }
     .cell.medium { background-color: var(--medium); }
     .cell.bad { background-color: var(--bad); }
+    .cell.zero { 
+      background-color: var(--zero-sleep); 
+      border: 1px solid var(--zero-sleep-border); 
+      box-shadow: 0 0 4px var(--zero-sleep-glow);
+    }
 
     /* Detail Panel */
     .detail-panel {
@@ -116,21 +134,70 @@
     .detail-panel.visible { display: block; }
     .detail-title { font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; justify-content: space-between; }
 
-    /* Form */
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-    input {
+    /* Form & Input Fixes */
+    form { width: 100%; }
+    .field { margin-bottom: 12px; width: 100%; }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    
+    input[type="date"], input[type="time"] {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
       background: #0d1117;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
+      padding: 10px 8px;
       border-radius: 8px;
       font-size: 14px;
+      text-align: center;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
     input:focus { outline: none; border-color: var(--accent); }
-    .row { display: flex; gap: 10px; }
-    .row .field { flex: 1; }
+    
+    .row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .row .field {
+      flex: 1 1 0%;
+      min-width: 0;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 0, 85, 0.08);
+      border: 1px dashed rgba(255, 0, 85, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #ff0055;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checkbox-row label {
+      color: #ff6699;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 0;
+      cursor: pointer;
+    }
+
     button {
       width: 100%;
       background: #238636;
@@ -141,6 +208,7 @@
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
+      box-sizing: border-box;
     }
     button:active { opacity: 0.8; }
 
@@ -153,6 +221,8 @@
       background: #0d1117;
       font-size: 13px;
       display: none;
+      width: 100%;
+      box-sizing: border-box;
     }
     .feedback-box.visible { display: block; }
     .score-badge {
@@ -166,6 +236,7 @@
     .score-badge.good { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid var(--good); }
     .score-badge.medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid var(--medium); }
     .score-badge.bad { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid var(--bad); }
+    .score-badge.zero { background: rgba(255, 0, 85, 0.2); color: #ff6699; border: 1px solid var(--zero-sleep-border); }
 
     /* History */
     .history-item {
@@ -177,12 +248,13 @@
       font-size: 13px;
     }
     .history-item:last-child { border-bottom: none; }
-    .history-main { display: flex; flex-direction: column; gap: 2px; }
-    .history-sub { font-size: 11px; color: var(--text-muted); }
+    .history-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: 8px; }
+    .history-sub { font-size: 11px; color: var(--text-muted); word-break: break-word; }
     .history-badge { font-weight: 700; margin-right: 4px; }
     .history-badge.good { color: var(--good); }
     .history-badge.medium { color: var(--medium); }
     .history-badge.bad { color: var(--bad); }
+    .history-badge.zero { color: #ff0055; }
     .del-btn {
       background: transparent;
       color: #8b949e;
@@ -190,13 +262,14 @@
       width: auto;
       padding: 6px 10px;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🌙 Sleep Tracker</h1>
+    <h1>🌙 S L E E P</h1>
   </header>
 
   <!-- Карточка привычного ритма -->
@@ -206,7 +279,7 @@
       <span id="rhythmStatus" style="font-size: 11px; color: var(--accent);">Калибровка</span>
     </div>
     <div class="rhythm-value" id="rhythmTime">— : —</div>
-    <div class="rhythm-sub" id="rhythmSub">Требуется минимум 3 записи для адаптации.</div>
+    <div class="rhythm-sub" id="rhythmSub">Требуется минимум 3 ночи сна для адаптации.</div>
   </div>
 
   <div class="stats">
@@ -231,7 +304,8 @@
       <div class="legend-item"><span class="box" style="background:var(--good)"></span> Хорошо (80-100б)</div>
       <div class="legend-item"><span class="box" style="background:var(--medium)"></span> Средне (50-79б)</div>
       <div class="legend-item"><span class="box" style="background:var(--bad)"></span> Плохо (&lt;50б)</div>
-      <div class="legend-item"><span class="box" style="background:var(--no-sleep); border: 1px solid var(--no-sleep-border)"></span> Пропуск</div>
+      <div class="legend-item"><span class="box" style="background:var(--zero-sleep); border: 1px solid var(--zero-sleep-border); box-shadow: 0 0 3px var(--zero-sleep-glow);"></span> Без сна (0ч)</div>
+      <div class="legend-item"><span class="box" style="background:var(--no-entry); border: 1px solid var(--no-entry-border)"></span> Пропуск</div>
     </div>
     <div class="grid-wrapper">
       <div class="grid" id="grid"></div>
@@ -241,13 +315,19 @@
 
   <!-- Форма записи -->
   <div class="card">
-    <div class="card-title">Добавить или изменить сон</div>
+    <div class="card-title">Добавить или изменить запись</div>
     <form id="sleepForm">
       <div class="field">
-        <label>Дата пробуждения</label>
+        <label>Дата пробуждения / утро дня</label>
         <input type="date" id="dateInput" required>
       </div>
-      <div class="row">
+
+      <div class="checkbox-row" onclick="toggleNoSleepClick(event)">
+        <input type="checkbox" id="noSleepCheckbox">
+        <label for="noSleepCheckbox">Я не спал эту ночь (0 часов)</label>
+      </div>
+
+      <div class="row" id="timeInputsRow">
         <div class="field">
           <label>Во сколько уснул</label>
           <input type="time" id="bedTime" value="23:30" required>
@@ -271,6 +351,26 @@
   <script>
     const STORAGE_KEY = 'sleep_tracker_adaptive_data';
     let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function toggleNoSleepClick(e) {
+      if (e.target.tagName !== 'INPUT') {
+        const cb = document.getElementById('noSleepCheckbox');
+        cb.checked = !cb.checked;
+        cb.dispatchEvent(new Event('change'));
+      }
+    }
+
+    const noSleepCheckbox = document.getElementById('noSleepCheckbox');
+    noSleepCheckbox.addEventListener('change', (e) => {
+      const isZero = e.target.checked;
+      const bInput = document.getElementById('bedTime');
+      const wInput = document.getElementById('wakeTime');
+      bInput.disabled = isZero;
+      wInput.disabled = isZero;
+      bInput.required = !isZero;
+      wInput.required = !isZero;
+      document.getElementById('timeInputsRow').style.opacity = isZero ? '0.25' : '1';
+    });
 
     function timeToMins(str) {
       const [h, m] = str.split(':').map(Number);
@@ -296,7 +396,7 @@
 
     function getBaseline(records, targetIso) {
       const dates = Object.keys(records)
-        .filter(d => d < targetIso)
+        .filter(d => d < targetIso && !records[d].isZeroSleep && records[d].duration > 0)
         .sort()
         .slice(-10);
 
@@ -308,7 +408,18 @@
       return { avgBed, avgWake, count: dates.length };
     }
 
-    function evaluateSleep(duration, bedTime, wakeTime, baseline) {
+    function evaluateSleep(duration, bedTime, wakeTime, baseline, isZeroSleep) {
+      if (isZeroSleep) {
+        return {
+          totalScore: 0,
+          durationScore: 0,
+          regularityScore: 0,
+          shiftMinutes: 0,
+          quality: 'zero',
+          comment: 'Полная депривация сна (0 часов). Острая нагрузка на организм.'
+        };
+      }
+
       let durationScore = 70;
       if (duration < 7) {
         durationScore = Math.max(0, 70 - (7 - duration) * 15);
@@ -332,9 +443,9 @@
 
         if (shiftMinutes > 60) {
           const shiftHours = (shiftMinutes / 60).toFixed(1);
-          comment = `Сдвиг ритма на ${shiftHours} ч относительно нормы.`;
+          comment = `Сдвиг ритма на ${shiftHours} ч относительно привычного.`;
         } else {
-          comment = 'График соответствует твоему привычному ритму.';
+          comment = 'График строго в рамках привычного ритма.';
         }
       } else {
         comment = 'Оценка только по длительности (идёт сбор ритма).';
@@ -385,20 +496,30 @@
     function showDetail(iso, rec) {
       const panel = document.getElementById('detailPanel');
       panel.classList.add('visible');
-      const qText = rec.eval.quality === 'good' ? '🟢 Отлично' : (rec.eval.quality === 'medium' ? '🟡 Средне' : '🔴 Плохо');
-      
+
+      let qText = '🔴 Плохо';
+      if (rec.eval.quality === 'good') qText = '🟢 Отлично';
+      else if (rec.eval.quality === 'medium') qText = '🟡 Средне';
+      else if (rec.eval.quality === 'zero') qText = '⚡ Без сна (0 ч)';
+
       panel.innerHTML = `
         <div class="detail-title">
           <span>${iso} (${rec.eval.totalScore}/100 б.)</span>
           <span>${qText}</span>
         </div>
-        <div>🛌 <b>${rec.bedTime} — ${rec.wakeTime}</b> (${rec.duration} ч)</div>
+        <div>${rec.isZeroSleep ? '🛌 <b>Бессонная ночь</b>' : `🛌 <b>${rec.bedTime} — ${rec.wakeTime}</b> (${rec.duration} ч)`}</div>
         <div style="color: var(--text-muted); margin-top: 4px;">${rec.eval.comment}</div>
       `;
 
       document.getElementById('dateInput').value = iso;
-      document.getElementById('bedTime').value = rec.bedTime;
-      document.getElementById('wakeTime').value = rec.wakeTime;
+      const cb = document.getElementById('noSleepCheckbox');
+      cb.checked = !!rec.isZeroSleep;
+      cb.dispatchEvent(new Event('change'));
+
+      if (!rec.isZeroSleep) {
+        document.getElementById('bedTime').value = rec.bedTime;
+        document.getElementById('wakeTime').value = rec.wakeTime;
+      }
     }
 
     function showEmptyDetail(iso) {
@@ -407,11 +528,14 @@
       panel.innerHTML = `
         <div class="detail-title">
           <span>${iso}</span>
-          <span style="color: #f87171;">Пропуск сна</span>
+          <span style="color: #f87171;">Пропуск записи</span>
         </div>
-        <div style="color: var(--text-muted);">Запись отсутствует. Нажмите ниже, чтобы добавить.</div>
+        <div style="color: var(--text-muted);">Запись отсутствует. Можно заполнить форму ниже.</div>
       `;
       document.getElementById('dateInput').value = iso;
+      const cb = document.getElementById('noSleepCheckbox');
+      cb.checked = false;
+      cb.dispatchEvent(new Event('change'));
     }
 
     function updateRhythmAndStats() {
@@ -422,7 +546,7 @@
 
       if (totalDays === 0) {
         document.getElementById('rhythmTime').innerText = '— : —';
-        document.getElementById('rhythmSub').innerText = 'Требуется минимум 3 записи для адаптации.';
+        document.getElementById('rhythmSub').innerText = 'Требуется минимум 3 ночи сна для адаптации.';
         document.getElementById('rhythmStatus').innerText = 'Нет данных';
         document.getElementById('statAvg').innerText = '0 ч';
         document.getElementById('statReg').innerText = '0%';
@@ -431,6 +555,7 @@
 
       let totalDuration = 0;
       let totalRegScore = 0;
+
       dates.forEach(d => {
         totalDuration += records[d].duration;
         totalRegScore += records[d].eval.regularityScore;
@@ -439,19 +564,20 @@
       document.getElementById('statAvg').innerText = (totalDuration / totalDays).toFixed(1) + ' ч';
       document.getElementById('statReg').innerText = Math.round((totalRegScore / (totalDays * 30)) * 100) + '%';
 
-      if (totalDays < 3) {
+      const recentValid = dates.filter(d => !records[d].isZeroSleep && records[d].duration > 0).slice(-10);
+
+      if (recentValid.length < 3) {
         document.getElementById('rhythmTime').innerText = 'Калибровка...';
-        document.getElementById('rhythmSub').innerText = `Записано ${totalDays} из 3 дней для вычисления графика.`;
-        document.getElementById('rhythmStatus').innerText = 'Сбор данных';
+        document.getElementById('rhythmSub').innerText = `Записано ${recentValid.length} из 3 ночей со сном.`;
+        document.getElementById('rhythmStatus').innerText = 'Сбор ритма';
         return;
       }
 
-      const recent = dates.slice(-10);
-      const avgBed = recent.reduce((sum, d) => sum + timeToMins(records[d].bedTime), 0) / recent.length;
-      const avgWake = recent.reduce((sum, d) => sum + timeToMins(records[d].wakeTime), 0) / recent.length;
+      const avgBed = recentValid.reduce((sum, d) => sum + timeToMins(records[d].bedTime), 0) / recentValid.length;
+      const avgWake = recentValid.reduce((sum, d) => sum + timeToMins(records[d].wakeTime), 0) / recentValid.length;
 
       document.getElementById('rhythmTime').innerText = `${minsToTime(avgBed)} — ${minsToTime(avgWake)}`;
-      document.getElementById('rhythmSub').innerText = `Сформирован на основе последних ${recent.length} ночей.`;
+      document.getElementById('rhythmSub').innerText = `Сформирован на основе последних ${recentValid.length} ночей сна.`;
       document.getElementById('rhythmStatus').innerText = 'Активен';
     }
 
@@ -464,11 +590,17 @@
         const item = records[date];
         const row = document.createElement('div');
         row.className = 'history-item';
+        
+        const badgeClass = item.eval.quality;
+        const mainText = item.isZeroSleep
+          ? `<strong>${date}</strong>: Бессонная ночь (0 ч)`
+          : `<strong>${date}</strong>: ${item.bedTime} - ${item.wakeTime} (${item.duration} ч)`;
+
         row.innerHTML = `
           <div class="history-main">
             <div>
-              <span class="history-badge ${item.eval.quality}">${item.eval.totalScore}б</span>
-              <strong>${date}</strong>: ${item.bedTime} - ${item.wakeTime} (${item.duration} ч)
+              <span class="history-badge ${badgeClass}">${item.eval.totalScore}б</span>
+              ${mainText}
             </div>
             <div class="history-sub">${item.eval.comment}</div>
           </div>
@@ -491,31 +623,44 @@
     document.getElementById('sleepForm').onsubmit = (e) => {
       e.preventDefault();
       const date = document.getElementById('dateInput').value;
-      const bedTime = document.getElementById('bedTime').value;
-      const wakeTime = document.getElementById('wakeTime').value;
+      const isZeroSleep = document.getElementById('noSleepCheckbox').checked;
 
-      const duration = calcDuration(bedTime, wakeTime);
+      let duration = 0;
+      let bedTime = '--:--';
+      let wakeTime = '--:--';
+
+      if (!isZeroSleep) {
+        bedTime = document.getElementById('bedTime').value;
+        wakeTime = document.getElementById('wakeTime').value;
+        duration = calcDuration(bedTime, wakeTime);
+      }
+
       const baseline = getBaseline(records, date);
-      const evaluation = evaluateSleep(duration, bedTime, wakeTime, baseline);
+      const evaluation = evaluateSleep(duration, bedTime, wakeTime, baseline, isZeroSleep);
 
-      records[date] = { bedTime, wakeTime, duration, eval: evaluation };
+      records[date] = { bedTime, wakeTime, duration, isZeroSleep, eval: evaluation };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 
       const feedback = document.getElementById('feedbackBox');
       feedback.className = `feedback-box visible`;
+      
+      const badgeTitle = isZeroSleep ? 'Бессонная ночь: 0 баллов' : `Оценка: ${evaluation.totalScore} / 100 баллов`;
       feedback.innerHTML = `
-        <div class="score-badge ${evaluation.quality}">Оценка: ${evaluation.totalScore} / 100 баллов</div>
+        <div class="score-badge ${evaluation.quality}">${badgeTitle}</div>
         <div>⏱ <b>Длительность:</b> ${duration} ч (${evaluation.durationScore}/70 б.)</div>
         <div>🔄 <b>Регулярность:</b> ${evaluation.regularityScore}/30 б.</div>
         <div style="margin-top: 6px; color: var(--text-muted);">${evaluation.comment}</div>
       `;
+
+      const cb = document.getElementById('noSleepCheckbox');
+      cb.checked = false;
+      cb.dispatchEvent(new Event('change'));
 
       renderGrid();
       updateRhythmAndStats();
       renderHistory();
     };
 
-    // Регистрация Service Worker для бесшовных автообновлений
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((reg) => {
@@ -523,7 +668,6 @@
             const installingWorker = reg.installing;
             installingWorker.onstatechange = () => {
               if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                // Если найден апдейт — мягко перезагружаем для применения свежего кода
                 window.location.reload();
               }
             };
